@@ -1,0 +1,1035 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우병철 | CS & CX Portfolio</title>
+
+<style>
+:root {
+  --navy: #0F294A;
+  --navy-light: #1E3A5F;
+  --text: #1E293B;
+  --muted: #64748B;
+  --surface: #F8FAFC;
+  --line: #E2E8F0;
+  --ice: #EFF6FF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: var(--text);
+  font-family: "Pretendard", "Malgun Gothic",
+    "Apple SD Gothic Neo", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.container {
+  max-width: 1120px;
+  padding: 0 24px;
+  margin: 0 auto;
+}
+
+/* 상단 로고 */
+
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: white;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.brand-name {
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--navy);
+}
+
+/* 메인 소개 */
+
+.hero {
+  margin-top: 26px;
+  padding: 32px;
+  background: linear-gradient(120deg, #F1F5F9, #F8FAFC);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+.hero-name {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hero-desc {
+  color: #475569;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 17px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.18s;
+}
+
+.btn.primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.btn:not([aria-disabled="true"]):hover {
+  background: var(--navy-light);
+  color: white;
+  border-color: var(--navy-light);
+  transform: translateY(-2px);
+}
+
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 공통 섹션 */
+
+.section {
+  margin-top: 30px;
+  scroll-margin-top: 20px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.section-number {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: 19px;
+  letter-spacing: -0.6px;
+  font-weight: 800;
+}
+
+.section-en {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* 주요 경력 */
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.career-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  border-radius: 9px;
+}
+
+.career-card h3 {
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+.career-role {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.career-date {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 5px 0 10px;
+}
+
+.career-desc {
+  color: #475569;
+  font-size: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* 핵심 업무 */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.skill-card {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  padding: 17px;
+}
+
+.skill-card h3 {
+  color: var(--navy);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.skill-card p {
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* 주요 프로젝트 */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.project-card {
+  padding: 14px 5px 12px;
+  text-align: center;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: 0.18s;
+}
+
+.project-card:hover {
+  border-color: var(--navy);
+  box-shadow: 0 4px 15px rgba(15, 41, 74, 0.08);
+  transform: translateY(-3px);
+}
+
+.project-icon {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  max-width: 100%;
+  margin: 0 auto 10px;
+  border-radius: 15px;
+  background: #E8EEF5;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.project-icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.icon-placeholder {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.project-name {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--navy);
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.project-role {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* 활용 도구 / 자격증 / 연락처 */
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.info-card h2 {
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  border-radius: 5px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.cert-item {
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.contact-item {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.contact-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.contact-value {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* 하단 상세 포트폴리오 */
+
+.portfolio-banner {
+  margin: 26px 0;
+  background: var(--navy);
+  color: white;
+  padding: 22px 25px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.portfolio-banner h2 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.portfolio-banner p {
+  color: #CBD5E1;
+  font-size: 12px;
+}
+
+.portfolio-banner .btn {
+  flex-shrink: 0;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* 태블릿 및 모바일 대응 */
+
+@media (max-width: 1000px) {
+  .projects-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  nav {
+    display: none;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 24px;
+    margin-top: 18px;
+  }
+
+  .hero-name {
+    font-size: 14px;
+  }
+
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .portfolio-banner .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-en {
+    display: none;
+  }
+
+  .buttons .btn {
+    width: 100%;
+  }
+}
+
+@media print {
+  header, nav, footer {
+    display: none;
+  }
+
+  body {
+    font-size: 11px;
+  }
+
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  .hero {
+    padding: 18px;
+    margin-top: 0;
+  }
+
+  .section {
+    margin-top: 16px;
+    break-inside: avoid;
+  }
+
+  .career-grid,
+  .skills-grid,
+  .bottom-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .project-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .career-card,
+  .skill-card,
+  .info-card {
+    padding: 10px;
+  }
+
+  .portfolio-banner {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 상단 헤더 -->
+
+<header>
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="logo">WB</div>
+      <div>
+        <div class="brand-name">WOO BYEONGCHEOL</div>
+        <div class="brand-sub">CS &amp; CX PORTFOLIO</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#career">Career</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- 메인 소개 영역 -->
+
+<section class="hero">
+  <div class="eyebrow">CS &amp; CX PORTFOLIO</div>
+
+  <h1>체계 구축부터 경험 개선까지</h1>
+
+  <p class="hero-name">
+    우병철 | 약 14년의 고객지원 및 서비스 운영 경력
+  </p>
+
+  <p class="hero-desc">
+    고객지원 실무부터 조직 구축 및 팀 리딩,
+    고객센터 시스템 기획, 정책 수립, 업무 자동화,
+    데이터 기반 고객 경험 개선까지 경험했습니다.
+  </p>
+
+  <div class="buttons">
+    <a class="btn primary"
+       data-link="detail"
+       target="_blank"
+       rel="noopener noreferrer">
+      CS·CX 상세 포트폴리오 ↗
+    </a>
+
+    <a class="btn"
+       data-link="portfolio"
+       target="_blank"
+       rel="noopener noreferrer">
+      게임 포트폴리오 ↗
+    </a>
+
+    <a class="btn"
+       data-link="resume"
+       download="resume.pdf">
+      이력서 다운로드 ↓
+    </a>
+  </div>
+</section>
+
+<!-- 01. 주요 경력 -->
+
+<section class="section" id="career">
+
+  <div class="section-heading">
+    <span class="section-number">01</span>
+    <h2>주요 경력</h2>
+    <span class="section-en">CAREER</span>
+  </div>
+
+  <div class="career-grid">
+
+    <article class="career-card">
+      <h3>모비릭스</h3>
+      <div class="career-role">
+        운영·CS 팀장 / 그로스 PM
+      </div>
+      <div class="career-date">
+        2021.09 - 2025.12
+      </div>
+      <p class="career-desc">
+        운영 및 고객지원 조직 구축,
+        업무 체계 수립, 자체 고객센터 기획,
+        자동화 및 고객 경험 개선
+      </p>
+    </article>
+
+    <article class="career-card">
+      <h3>디엔에이서울</h3>
+      <div class="career-role">
+        글로벌 서비스 운영
+      </div>
+      <div class="career-date">
+        2014.12 - 2021.08
+      </div>
+      <p class="career-desc">
+        국내외 서비스 운영, 글로벌 협업,
+        고객지원 품질 관리, VOC 분석 및
+        서비스 개선
+      </p>
+    </article>
+
+    <article class="career-card">
+      <h3>게임빌</h3>
+      <div class="career-role">
+        고객지원 및 CS 운영
+      </div>
+      <div class="career-date">
+        2011.08 - 2014.05
+      </div>
+      <p class="career-desc">
+        전화 및 웹 상담, IVR 운영,
+        FAQ 관리, 고객 클레임 및
+        대외기관 분쟁 대응
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- 02. 핵심 업무 및 역량 -->
+
+<section class="section" id="experience">
+
+  <div class="section-heading">
+    <span class="section-number">02</span>
+    <h2>핵심 업무 및 역량</h2>
+    <span class="section-en">CORE EXPERIENCE</span>
+  </div>
+
+  <div class="skills-grid">
+
+    <article class="skill-card">
+      <h3>조직 구축 및 팀 리딩</h3>
+      <p>
+        운영 32명, CS 5명 규모 조직 구축<br>
+        R&amp;R 수립 및 인력 운영<br>
+        국내외 조직 세팅 및 교육
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <h3>고객지원 시스템</h3>
+      <p>
+        자체 고객센터 및 상담 어드민 기획<br>
+        상담 솔루션 구축 및 운영<br>
+        FAQ 및 셀프서비스 환경 개선
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <h3>정책 및 프로세스</h3>
+      <p>
+        고객지원 정책 및 업무 기준 수립<br>
+        결제, 환불 및 다국어 응대 관리<br>
+        이슈 및 비상 대응 프로세스 구축
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <h3>AI 및 업무 자동화</h3>
+      <p>
+        리뷰 통합 관리 시스템 구축<br>
+        AI 활용 및 반복 업무 자동화 설계<br>
+        이슈 모니터링 및 알림 체계 구축
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <h3>VOC 및 서비스 개선</h3>
+      <p>
+        고객 문의 및 불편 사항 분석<br>
+        고객 이슈 관리 및 개선안 도출<br>
+        개발, 사업, QA 등 유관부서 협업
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <h3>데이터 기반 CX</h3>
+      <p>
+        고객 행동 및 이용 여정 분석<br>
+        초기 이탈 구간과 온보딩 개선<br>
+        A/B 테스트를 통한 개선 효과 검증
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- 03. 주요 프로젝트 -->
+<!-- 프로젝트 정보와 이미지는 하단 EDIT HERE 수정 -->
+
+<section class="section" id="projects">
+
+  <div class="section-heading">
+    <span class="section-number">03</span>
+    <h2>주요 프로젝트</h2>
+    <span class="section-en">SELECTED PROJECTS</span>
+  </div>
+
+  <div class="projects-grid" id="project-list"></div>
+
+</section>
+
+<!-- 04. 활용 도구 및 자격증 / 연락처 -->
+
+<section class="section" id="contact">
+
+  <div class="bottom-grid">
+
+    <article class="info-card">
+      <h2>활용 도구</h2>
+      <div class="tags">
+        <span class="tag">Zendesk</span>
+        <span class="tag">Helpshift</span>
+        <span class="tag">Firebase</span>
+        <span class="tag">Adjust</span>
+        <span class="tag">BigQuery</span>
+        <span class="tag">Looker Studio</span>
+        <span class="tag">Google Workspace</span>
+      </div>
+    </article>
+
+    <article class="info-card">
+      <h2>보유 자격증</h2>
+      <p class="cert-item">CS Leaders 관리사</p>
+      <p class="cert-item">개인정보보호사(PIP)</p>
+    </article>
+
+    <article class="info-card">
+      <h2>Contact</h2>
+
+      <div class="contact-item">
+        <span class="contact-label">EMAIL</span>
+        <a class="contact-value" id="email-link"></a>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-label">PHONE</span>
+        <a class="contact-value" id="phone-link"></a>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- 상세 포트폴리오 연결 -->
+
+<section class="portfolio-banner">
+
+  <div>
+    <h2>상세 업무 사례 및 포트폴리오</h2>
+    <p>
+      조직 구축, 고객지원 시스템, 자동화 및
+      고객 경험 개선 사례를 확인할 수 있습니다.
+    </p>
+  </div>
+
+  <a class="btn"
+     data-link="detail"
+     target="_blank"
+     rel="noopener noreferrer">
+    상세 포트폴리오 보기 ↗
+  </a>
+
+</section>
+
+</main>
+
+<footer>
+  WOO BYEONGCHEOL | CS &amp; CX PORTFOLIO
+</footer>
+
+<script>
+
+/* =========================================
+   EDIT HERE
+   연락처, 포트폴리오 링크, 프로젝트 이미지 수정
+========================================= */
+
+const PROFILE = {
+
+  // 실제 이메일 및 연락처 입력
+  email: "",
+  phone: "",
+
+  // 기존 CS·CX 상세 포트폴리오
+  detail: "https://sites.google.com/view/woo3012",
+
+  // 게임 포트폴리오 PDF 또는 외부 링크
+  // 예: "files/portfolio.pdf"
+  portfolio: "",
+
+  // 이력서 PDF 경로
+  // 예: "files/resume.pdf"
+  resume: ""
+
+};
+
+
+/* =========================================
+   주요 프로젝트 8개
+   name: 게임명 또는 프로젝트명
+   role: 담당 역할
+   image: 이미지 파일 경로
+   short: 이미지가 없을 때 표시할 글자
+========================================= */
+
+const PROJECTS = [
+
+  {
+    name: "슬램덩크 모바일",
+    role: "라이브 운영",
+    image: "images/slamdunk.png",
+    short: "SD"
+  },
+
+  {
+    name: "슬램덩크 e스포츠",
+    role: "대회 운영 및 협업",
+    image: "images/esports.png",
+    short: "ES"
+  },
+
+  {
+    name: "블레이드 키우기",
+    role: "서비스 운영",
+    image: "images/blade.png",
+    short: "BI"
+  },
+
+  {
+    name: "관우 키우기",
+    role: "서비스 운영",
+    image: "images/guanyu.png",
+    short: "GY"
+  },
+
+  {
+    name: "카르나크M",
+    role: "FGT 및 운영 준비",
+    image: "images/karnak.png",
+    short: "KM"
+  },
+
+  {
+    name: "Merge Cat Town",
+    role: "그로스 PM",
+    image: "images/mergecat.png",
+    short: "MC"
+  },
+
+  {
+    name: "추가 프로젝트",
+    role: "담당 역할 입력",
+    image: "images/project07.png",
+    short: "07"
+  },
+
+  {
+    name: "추가 프로젝트",
+    role: "담당 역할 입력",
+    image: "images/project08.png",
+    short: "08"
+  }
+
+];
+
+
+/* =========================================
+   아래는 자동 작동 코드
+   별도로 수정하지 않아도 됩니다.
+========================================= */
+
+// 포트폴리오 및 이력서 버튼 연결
+
+document.querySelectorAll("[data-link]").forEach(link => {
+
+  const url = PROFILE[link.dataset.link];
+
+  if (url && url.trim()) {
+
+    link.href = url;
+    link.removeAttribute("aria-disabled");
+
+  } else {
+
+    link.removeAttribute("href");
+    link.setAttribute("aria-disabled", "true");
+    link.title = "링크 등록 후 이용할 수 있습니다.";
+
+  }
+
+});
+
+
+// 이메일 및 연락처 연결
+
+const emailLink = document.getElementById("email-link");
+const phoneLink = document.getElementById("phone-link");
+
+emailLink.textContent = PROFILE.email || "이메일 입력";
+phoneLink.textContent = PROFILE.phone || "연락처 입력";
+
+if (PROFILE.email) {
+  emailLink.href = "mailto:" + PROFILE.email;
+}
+
+if (PROFILE.phone) {
+  phoneLink.href = "tel:" +
+    PROFILE.phone.replace(/[^0-9+]/g, "");
+}
+
+
+// 프로젝트 카드 생성
+
+const projectList = document.getElementById("project-list");
+
+PROJECTS.forEach(project => {
+
+  const card = document.createElement("article");
+  card.className = "project-card";
+
+  const icon = document.createElement("div");
+  icon.className = "project-icon";
+
+  const placeholder = document.createElement("span");
+  placeholder.className = "icon-placeholder";
+  placeholder.textContent = project.short;
+
+  icon.appendChild(placeholder);
+
+  if (project.image) {
+
+    const img = document.createElement("img");
+
+    img.alt = project.name;
+    img.loading = "lazy";
+
+    img.onerror = function() {
+      img.remove();
+    };
+
+    img.src = project.image;
+    icon.appendChild(img);
+
+  }
+
+  const name = document.createElement("div");
+  name.className = "project-name";
+  name.textContent = project.name;
+
+  const role = document.createElement("div");
+  role.className = "project-role";
+  role.textContent = project.role;
+
+  card.appendChild(icon);
+  card.appendChild(name);
+  card.appendChild(role);
+
+  projectList.appendChild(card);
+
+});
+
+</script>
+
+</body>
+</html>
